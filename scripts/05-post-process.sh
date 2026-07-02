@@ -2,8 +2,8 @@
 # 05-post-process.sh
 # Adapts the built image for PocketTerm35:
 #   - config.txt (kernel, initramfs, arm_64bit, include usercfg.txt)
-#   - usercfg.txt (vc4-kms-v3d, gpu_mem, plus PocketTerm35 additions)
-#   - DTBOs (waveshare-35dpi-5b) in /boot/overlays/
+#   - usercfg.txt (vc4-fkms-v3d, gpu_mem, plus PocketTerm35 additions)
+#   - DTBOs (waveshare-35dpi-4b) in /boot/overlays/
 #   - User pmos with password/PIN 5115
 #   - Phosh autologin + systemd powersave service
 #   - I2C/RP2040 keyboard
@@ -92,11 +92,11 @@ elif [ -f "$BOOT_MNT/usercfg.txt" ]; then
     echo "    → usercfg.txt exists, appending PocketTerm35 overlays"
     echo "" | sudo tee -a "$BOOT_MNT/usercfg.txt" > /dev/null
     echo "# === PocketTerm35 additions ===" | sudo tee -a "$BOOT_MNT/usercfg.txt" > /dev/null
-    echo "dtoverlay=waveshare-35dpi-5b" | sudo tee -a "$BOOT_MNT/usercfg.txt" > /dev/null
+    echo "dtoverlay=waveshare-35dpi-4b" | sudo tee -a "$BOOT_MNT/usercfg.txt" > /dev/null
     echo "dtparam=i2c_arm=on" | sudo tee -a "$BOOT_MNT/usercfg.txt" > /dev/null
 else
     echo "    → usercfg.txt not found, creating it"
-    echo "dtoverlay=waveshare-35dpi-5b" | sudo tee "$BOOT_MNT/usercfg.txt" > /dev/null
+    echo "dtoverlay=waveshare-35dpi-4b" | sudo tee "$BOOT_MNT/usercfg.txt" > /dev/null
     echo "dtparam=i2c_arm=on" | sudo tee -a "$BOOT_MNT/usercfg.txt" > /dev/null
 fi
 

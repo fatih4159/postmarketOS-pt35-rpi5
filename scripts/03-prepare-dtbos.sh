@@ -38,7 +38,7 @@ find "$DTBO_DIR" -maxdepth 1 -name '*.dtbo' -exec ls -lh {} \;
 if ! find "$DTBO_DIR" -maxdepth 1 -name '*.dtbo' 2>/dev/null | grep -q .; then
     echo "Warning: No .dtbo files found in the ZIP."
     echo "Creating placeholder files – please replace manually."
-    for overlay in waveshare-35dpi-4b waveshare-35dpi-5b; do
+    for overlay in waveshare-35dpi-4b; do
         echo "Placeholder: $overlay.dtbo" > "$DTBO_DIR/$overlay.dtbo"
     done
 fi

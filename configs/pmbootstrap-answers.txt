@@ -1,7 +1,7 @@
 
 edge
 raspberry-pi
-raspberry-pi5
+raspberry-pi4
 y
 
 pmos

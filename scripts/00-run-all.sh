@@ -22,7 +22,7 @@ step() {
 }
 
 step 1 "Install dependencies + pmbootstrap"    sh ./01-install-pmbootstrap.sh
-step 2 "Configure pmbootstrap (RPi5 + Phosh)"  sh ./02-configure-pmbootstrap.sh
+step 2 "Configure pmbootstrap (RPi4 + Phosh)"  sh ./02-configure-pmbootstrap.sh
 step 3 "Download Waveshare DTBOs"              sh ./03-prepare-dtbos.sh
 step 4 "Build postmarketOS image"              sh ./04-build-image.sh
 step 5 "Post-processing (configs, user, DTBOs)" sudo sh ./05-post-process.sh

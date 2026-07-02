@@ -1,4 +1,4 @@
-# PocketTerm35 on RPi5 – postmarketOS with Phosh
+# PocketTerm35 on RPi4 – postmarketOS with Phosh
 # Profile: balanced (default)
 # Device-specific settings in usercfg.txt
 
@@ -7,8 +7,8 @@ initramfs initramfs
 arm_64bit=1
 
 # PocketTerm35 hardware (DPI 640x480, I2C keyboard, USB host)
-dtoverlay=vc4-kms-v3d
-dtoverlay=waveshare-35dpi-5b
+dtoverlay=vc4-fkms-v3d
+dtoverlay=waveshare-35dpi-4b
 dtparam=i2c_arm=on
 dtoverlay=dwc2,dr_mode=host
 gpu_mem=128
@@ -19,13 +19,12 @@ hdmi_group=2
 hdmi_mode=87
 hdmi_cvt=640 480 60 6 0 0 0
 
-# Undervoltage: balanced (1800 MHz)
-# powersave: arm_freq=1500, performance: arm_freq=2400
-arm_freq=1800
-core_freq=600
-gpu_freq=400
-v3d_freq=400
-sdram_freq=3500
+# Undervoltage: balanced (1500 MHz)
+# powersave: arm_freq=1000, performance: arm_freq=2000
+arm_freq=1500
+core_freq=500
+gpu_freq=500
+sdram_freq=3200
 over_voltage=0
 temp_limit=80
 avoid_warnings=2

@@ -1,9 +1,9 @@
-# postmarketOS for Waveshare PocketTerm35 + Raspberry Pi 5
+# postmarketOS for Waveshare PocketTerm35 + Raspberry Pi 4
 
 > **User:** pmos | **PIN:** 5115 | **UI:** Phosh | **Display:** 640x480
 
 This repository contains an automated build pipeline to create a
-postmarketOS image for the **Waveshare PocketTerm35** with **Raspberry Pi 5**.
+postmarketOS image for the **Waveshare PocketTerm35** with **Raspberry Pi 4 (4B)**.
 The image includes all required Device Tree Overlays,
 display configurations, and undervoltage protection measures.
 
@@ -17,7 +17,7 @@ rpmos/
 ├── scripts/
 │   ├── 00-run-all.sh               # Run all steps automatically (01-05)
 │   ├── 01-install-pmbootstrap.sh   # Install dependencies + pmbootstrap
-│   ├── 02-configure-pmbootstrap.sh # pmbootstrap init (RPi5, Phosh, pmos)
+│   ├── 02-configure-pmbootstrap.sh # pmbootstrap init (RPi4, Phosh, pmos)
 │   ├── 03-prepare-dtbos.sh         # Download/extract Waveshare DTBOs
 │   ├── 04-build-image.sh           # Build postmarketOS image
 │   └── 05-post-process.sh          # Configure image (user, configs, etc.)
@@ -94,7 +94,7 @@ The PocketTerm35 has a **3.5" IPS display with 640x480 pixels**,
 connected via the **DPI (Display Parallel Interface)** GPIO pinheader.
 
 The config.txt uses:
-- `waveshare-35dpi-4b` / `waveshare-35dpi-5b` – DPI timings
+- `waveshare-35dpi-4b` – DPI timings for Raspberry Pi 4
 - `hdmi_cvt=640 480 60 6 0 0 0` – Custom mode
 - `framebuffer_width=640` / `framebuffer_height=480` – Framebuffer
 
@@ -106,7 +106,7 @@ are downloaded automatically by script 03.
 
 ## Undervoltage Warnings
 
-The RPi5 is known for **undervoltage warnings** (lightning bolt symbol)
+The RPi4 can show **undervoltage warnings** (lightning bolt symbol)
 when voltage drops below 4.65V. The PocketTerm35 is powered by an
 integrated battery, which is not always sufficiently stable under load.
 
@@ -116,9 +116,9 @@ integrated battery, which is not always sufficiently stable under load.
 
 | Profile | arm_freq | core_freq | sdram_freq | When? |
 |---------|----------|-----------|------------|-------|
-| `powersave` | 1500 MHz | 400 MHz | 3000 MHz | Battery operation |
-| `balanced` | 1800 MHz | 600 MHz | 3500 MHz | Default |
-| `performance` | 2400 MHz | 700 MHz | 4267 MHz | 27W PD power supply only |
+| `powersave` | 1000 MHz | 300 MHz | 2400 MHz | Battery operation |
+| `balanced` | 1500 MHz | 500 MHz | 3200 MHz | Default |
+| `performance` | 2000 MHz | 550 MHz | 3600 MHz | 5V/3A power supply only |
 
 **Switching profiles:** Replace config.txt on the boot partition:
 
@@ -139,10 +139,10 @@ sudo umount /mnt/boot
 `avoid_warnings=2` suppresses the visual warnings.
 
 **3. Hardware Tips**
-- Use a high-quality USB-C cable (5A rated)
-- 27W+ USB-PD power supply (official RPi5 power supply recommended)
+- Use a high-quality USB-C cable (3A rated)
+- 5V/3A+ power supply (official RPi4 power supply recommended)
 - No power-hungry USB devices on the PocketTerm35 during battery operation
-- The official RPi5 power supply is required for stable operation
+- The official RPi4 power supply is recommended for stable operation
 
 ---
 
@@ -215,7 +215,7 @@ gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffe
 
 ### Known Limitations
 
-- `waveshare-35dpi-4b/5b` overlays may not be included in the mainline kernel
+- `waveshare-35dpi-4b` overlays may not be included in the mainline kernel
   – they are obtained separately from Waveshare
 - Phosh is not ideally optimized for 640x480 – adjust scaling manually
 - The first build can take 30-120 minutes
@@ -233,4 +233,4 @@ GPL-3.0 (like postmarketOS)
 - [Waveshare PocketTerm35 Wiki](https://docs.waveshare.com/PocketTerm35/)
 - [postmarketOS Wiki](https://wiki.postmarketos.org/)
 - [pmbootstrap Repository](https://gitlab.postmarketos.org/postmarketOS/pmbootstrap)
-- [RPi5 config.txt Documentation](https://www.raspberrypi.com/documentation/computers/config_txt.html)
+- [RPi4 config.txt Documentation](https://www.raspberrypi.com/documentation/computers/config_txt.html)

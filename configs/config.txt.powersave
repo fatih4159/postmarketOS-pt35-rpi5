@@ -1,13 +1,13 @@
-# PocketTerm35 on RPi5 – postmarketOS with Phosh
-# Profile: powersave (1500 MHz, for battery operation / undervoltage)
+# PocketTerm35 on RPi4 – postmarketOS with Phosh
+# Profile: powersave (1000 MHz, for battery operation / undervoltage)
 
 kernel=vmlinuz-rpi
 initramfs initramfs
 arm_64bit=1
 
 # PocketTerm35 hardware
-dtoverlay=vc4-kms-v3d
-dtoverlay=waveshare-35dpi-5b
+dtoverlay=vc4-fkms-v3d
+dtoverlay=waveshare-35dpi-4b
 dtparam=i2c_arm=on
 dtoverlay=dwc2,dr_mode=host
 gpu_mem=128
@@ -19,11 +19,10 @@ hdmi_mode=87
 hdmi_cvt=640 480 60 6 0 0 0
 
 # Undervoltage: powersave
-arm_freq=1500
-core_freq=500
-gpu_freq=300
-v3d_freq=300
-sdram_freq=3000
+arm_freq=1000
+core_freq=300
+gpu_freq=200
+sdram_freq=2400
 over_voltage=0
 temp_limit=70
 avoid_warnings=2

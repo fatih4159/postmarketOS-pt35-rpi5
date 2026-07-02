@@ -1,10 +1,9 @@
-# PocketTerm35 RPi5 – Balanced profile (default)
+# PocketTerm35 RPi4 – Balanced profile (default)
 # Good balance between performance and stability
 
 # === PocketTerm35 hardware ===
 dtparam=i2c_arm=on
 dtoverlay=waveshare-35dpi-4b
-dtoverlay=waveshare-35dpi-5b
 dtoverlay=dwc2,dr_mode=host
 dtoverlay=vc4-fkms-v3d
 gpu_mem=128
@@ -21,14 +20,12 @@ hdmi_cvt=640 480 60 6 0 0 0
 # === Undervoltage prevention ===
 # Moderate reduction – stable with 5V/3A+
 arm_freq=1800
-core_freq=600
-gpu_freq=400
-v3d_freq=400
-sdram_freq=3500
+core_freq=525
+gpu_freq=500
+sdram_freq=3200
 over_voltage=0
 temp_limit=80
 avoid_warnings=1
 
 # === USB power ===
 max_usb_current=1
-usb_max_current=1

@@ -1,13 +1,13 @@
-# PocketTerm35 on RPi5 – postmarketOS with Phosh
-# Profile: performance (2400 MHz, stable PD power supply required)
+# PocketTerm35 on RPi4 – postmarketOS with Phosh
+# Profile: performance (2000 MHz, stable 5V/3A power supply required)
 
 kernel=vmlinuz-rpi
 initramfs initramfs
 arm_64bit=1
 
 # PocketTerm35 hardware
-dtoverlay=vc4-kms-v3d
-dtoverlay=waveshare-35dpi-5b
+dtoverlay=vc4-fkms-v3d
+dtoverlay=waveshare-35dpi-4b
 dtparam=i2c_arm=on
 dtoverlay=dwc2,dr_mode=host
 gpu_mem=128
@@ -19,14 +19,12 @@ hdmi_mode=87
 hdmi_cvt=640 480 60 6 0 0 0
 
 # Undervoltage: performance
-arm_freq=2400
-arm_freq_boost=2400
-core_freq=700
-gpu_freq=500
-v3d_freq=500
-sdram_freq=4267
+arm_freq=2000
+core_freq=550
+gpu_freq=600
+sdram_freq=3600
 over_voltage=2
-temp_limit=85
+temp_limit=80
 avoid_warnings=2
 force_turbo=1
 

@@ -44,7 +44,7 @@ echo "==> Copying image to $IMAGE_DIR/"
 
 # pmbootstrap stores the image in chroot_native
 WORK_DIR="$("$PMBOOTSTRAP" config work 2>/dev/null || echo "$HOME/.local/var/pmbootstrap")"
-IMG_SRC="$WORK_DIR/chroot_native/home/pmos/rootfs/raspberry-pi5.img"
+IMG_SRC="$WORK_DIR/chroot_native/home/pmos/rootfs/raspberry-pi4.img"
 if [ -f "$IMG_SRC" ]; then
     cp "$IMG_SRC" "$IMAGE_DIR/$IMAGE_NAME"
     echo "    -> $IMAGE_DIR/$IMAGE_NAME"

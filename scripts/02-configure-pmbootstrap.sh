@@ -1,6 +1,6 @@
 #!/bin/sh
 # 02-configure-pmbootstrap.sh
-# Initializes pmbootstrap for Raspberry Pi 5 + PocketTerm35 + Phosh
+# Initializes pmbootstrap for Raspberry Pi 4 + PocketTerm35 + Phosh
 # Writes config directly (without interactive prompts)
 
 set -e
@@ -8,7 +8,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
-echo "==> 02: pmbootstrap init – RPi5, PocketTerm35, Phosh"
+echo "==> 02: pmbootstrap init – RPi4, PocketTerm35, Phosh"
 
 PMBOOTSTRAP="$(command -v pmbootstrap || echo "$HOME/pmbootstrap/pmbootstrap.py")"
 if [ ! -x "$PMBOOTSTRAP" ]; then
@@ -34,7 +34,7 @@ cat > "$HOME/.config/pmbootstrap_v3.cfg" << CFGEOF
 boot_size = 512
 build_pkgs_on_install = false
 ccache_size = 5G
-device = raspberry-pi5
+device = raspberry-pi4
 extra_packages = none
 extra_space = 0
 hostname =
